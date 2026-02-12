@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yasmin 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9ec4, #ffd1dc);
+    font-family: 'Segoe Script', cursive;
+    overflow: hidden;
+    text-align: center;
+    transition: background 1s ease-in-out;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 0 0 15px rgba(255,255,255,0.9);
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff1493;
+    position: absolute;
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 2.2rem;
+    color: white;
+    display: none;
+}
+
+#tiara {
+    font-size: 5rem;
+    display: none;
+    animation: glow 1.5s infinite alternate;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background 1s ease;
+    z-index: 1;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px gold; }
+}
+
+/* Rose petals */
+.petal {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Sparkle */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 14px;
+    animation: sparkleFade 1s linear forwards;
+}
+
+@keyframes sparkleFade {
+    to { opacity: 0; transform: scale(2); }
+}
+
+.typing {
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="container">
+    <h1>Hi Yasmin… 💕<br>Do you wanna hang out with me?</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No</button>
+
+    <div id="message">
+        <div id="tiara">👑</div>
+        <div id="loveText" class="typing"></div>
+    </div>
+</div>
+
+<audio id="music" src="romantic-music.mp3" loop></audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const tiara = document.getElementById("tiara");
+const overlay = document.getElementById("overlay");
+const music = document.getElementById("music");
+const loveText = document.getElementById("loveText");
+
+const romanticMessage = "Congrats Princess Yas ✨💗 You just made me the happiest person alive.";
+
+noBtn.addEventListener("mouseover", function() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+});
+
+yesBtn.addEventListener("click", function() {
+    document.body.style.background = "url('jasmine.jpg') no-repeat center center fixed";
+    document.body.style.backgroundSize = "cover";
+    overlay.style.background = "rgba(0,0,0,0.6)";
+    
+    message.style.display = "block";
+    tiara.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    music.play();
+    typeWriter();
+});
+
+/* Typing effect */
+let i = 0;
+function typeWriter() {
+    if (i < romanticMessage.length) {
+        loveText.innerHTML += romanticMessage.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+    }
+}
+
+/* Falling petals */
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => { petal.remove(); }, 10000);
+}
+setInterval(createPetal, 500);
+
+/* Sparkle cursor */
+document.addEventListener("mousemove", function(e) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = e.pageX + "px";
+    sparkle.style.top = e.pageY + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => { sparkle.remove(); }, 1000);
+});
+</script>
+
+</body>
+</html>
